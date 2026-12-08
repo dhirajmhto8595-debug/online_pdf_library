@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Online PDF Library</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">📚 Online PDF Library</a><a class="admin-link" href="/">Public Website</a></header>
+  <main class="container admin-container">
+    <section class="admin-intro"><p class="eyebrow">ADMIN PANEL</p><h1>PDF व्यवस्थापन</h1><p>Admin ले मात्र यहाँबाट PDF upload र delete गर्न सक्छ।</p></section>
+    <section id="loginPanel" class="panel">
+      <h2>Admin Login</h2>
+      <form id="loginForm" class="form">
+        <label>Username<input name="username" required autocomplete="username"></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="btn" type="submit">Login</button>
+      </form>
+    </section>
+    <section id="uploadPanel" class="panel" hidden>
+      <div class="section-heading"><h2>नयाँ PDF Upload</h2><button id="logout" class="btn secondary">Logout</button></div>
+      <form id="uploadForm" class="form">
+        <label>PDF को Title *<input name="title" maxlength="120" required placeholder="जस्तै: Mathematics - Chapter 1"></label>
+        <div class="two-col">
+          <label>Level *
+            <select name="level" required>
+              <option value="">छान्नुहोस्</option><option>Class 10 (SEE)</option><option>Class 11</option><option>Class 12 (+2)</option><option>Diploma</option><option>Bachelor</option><option>Master</option><option>Other</option>
+            </select>
+          </label>
+          <label>Course / Stream *
+            <input name="course" required maxlength="80" placeholder="जस्तै: Science, Management, BCA">
+          </label>
+        </div>
+        <div class="two-col">
+          <label>Document Type
+            <select name="kind"><option>Book</option><option>Notes</option><option>Syllabus</option><option>Past Paper</option><option>Other</option></select>
+          </label>
+          <label>Subject<input name="subject" maxlength="80" placeholder="जस्तै: Physics"></label>
+        </div>
+        <label>विवरण (Optional)<textarea name="description" maxlength="300" rows="3"></textarea></label>
+        <label>PDF File *<input name="pdf" type="file" accept="application/pdf,.pdf" required></label>
+        <p class="hint">अधिकतम फाइल आकार: 25 MB। आफूले upload/वितरण गर्ने अनुमति भएको PDF मात्र राख्नुहोस्।</p>
+        <button class="btn" type="submit">Upload PDF</button>
+      </form>
+      <p id="message" class="message" role="status"></p>
+      <h2 class="manage-title">पहिले Upload भएका PDF</h2>
+      <div id="adminItems" class="admin-list"></div>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

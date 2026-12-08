@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online PDF Library</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">📚 Online PDF Library</a>
+    <a class="admin-link" href="/admin">Admin</a>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">LEARN • READ • GROW</p>
+      <h1>तपाईंको डिजिटल पुस्तकालय</h1>
+      <p>कक्षा, Course, Subject र Syllabus अनुसार शैक्षिक PDF खोज्नुहोस् र अनलाइन पढ्नुहोस्।</p>
+      <input id="search" class="search" type="search" placeholder="PDF, course वा subject खोज्नुहोस्...">
+    </section>
+
+    <section class="filters">
+      <label>Level
+        <select id="levelFilter">
+          <option value="">सबै Level</option>
+          <option>Class 10 (SEE)</option><option>Class 11</option><option>Class 12 (+2)</option>
+          <option>Diploma</option><option>Bachelor</option><option>Master</option><option>Other</option>
+        </select>
+      </label>
+      <label>Document Type
+        <select id="kindFilter">
+          <option value="">सबै प्रकार</option>
+          <option>Book</option><option>Notes</option><option>Syllabus</option><option>Past Paper</option><option>Other</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="section-heading">
+      <div><h2>Library Collection</h2><p id="count" class="muted">PDF लोड हुँदैछ...</p></div>
+    </div>
+    <section id="library" class="grid"></section>
+    <p id="empty" class="empty" hidden>PDF भेटिएन। Admin ले PDF upload गरेपछि यहाँ देखिन्छ।</p>
+  </main>
+  <footer>© <span id="year"></span> Online PDF Library</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
